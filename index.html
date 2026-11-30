@@ -81,6 +81,10 @@ canvas.star-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-even
 @media(max-width:500px){#reel-center{display:block;}#reel-col{max-width:100%;}}
 #reel-wrap::-webkit-scrollbar{display:none;}
 .real-reel{position:relative;height:calc(100vh - 108px);min-height:calc(100vh - 108px);max-height:calc(100vh - 108px);scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000;flex-shrink:0;}
+/* mobile fix: use dynamic viewport height so reels sit flush above the bottom nav */
+#reel-center{height:calc(100dvh - 108px);}
+.real-reel{height:calc(100dvh - 108px);min-height:calc(100dvh - 108px);max-height:calc(100dvh - 108px);}
+@media(max-height:700px){.tribal-btn svg{width:46px;height:46px;}}
 .reel-av{width:38px;height:38px;border-radius:50%;background:var(--royal);border:2px solid var(--sky);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-size:13px;font-weight:700;color:var(--white);flex-shrink:0;}
 .reel-uname{font-family:'Barlow Condensed';font-size:14px;font-weight:700;color:var(--white);letter-spacing:1px;}
 .reel-cap{font-size:13px;color:rgba(232,220,200,0.9);line-height:1.4;}
@@ -803,7 +807,7 @@ async function loadFeed() {
 function buildReel(v) {
   const div = document.createElement('div');
   div.className = 'real-reel'; div.dataset.id = v.id;
-  const uname = '@' + (v.profiles?.username || 'witz_user').toLowerCase();
+  const uname = '@' + (v.profiles?.username || 'witz_user').replace(/^@+/,'').toLowerCase();
   const init = (v.profiles?.username || 'W').substring(0,2).toUpperCase();
 
   div.innerHTML = `
@@ -815,7 +819,7 @@ function buildReel(v) {
     <div style="position:absolute;bottom:20px;left:14px;right:70px;z-index:5;">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;cursor:pointer;" onclick="viewUserProfile('${v.user_id}','${uname}')">
         <div class="reel-av">${init}</div>
-        <span class="reel-uname">@${uname}</span>
+        <span class="reel-uname">${uname}</span>
       </div>
       <div class="reel-cap">${v.caption || ''}</div>
     </div>
